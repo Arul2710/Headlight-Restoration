@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Headlight Moving Beam Animation */
+        @keyframes headlightMove {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(-5%, 10%) scale(1.1);
+            }
+        }
+        
+        /* Ultra Smooth Fade In Up for Content Card */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-headlight {
+            animation: headlightMove 8s ease-in-out infinite;
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-spin-slow {
+            animation: spin 15s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-[#070a12] min-h-screen flex flex-col items-center justify-center relative overflow-hidden font-sans text-white px-4">
+
+    <!-- ─── BACKGROUND GRID EFFECT ─── -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    
+    <!-- ─── HEADLIGHT BEAM EFFECT (ANIMATED) ─── -->
+    <!-- Left Headlight (Static Ambient Glow) -->
+    <div class="absolute -top-[10%] -left-[15%] w-[55vw] h-[55vw] rounded-full bg-gradient-to-br from-blue-500/10 via-indigo-500/5 to-transparent blur-[120px] pointer-events-none"></div>
+    
+    <!-- Right Headlight (Dynamic Moving Beam) -->
+    <div class="absolute top-[5%] -right-[10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-bl from-cyan-500/20 via-purple-500/5 to-transparent blur-[100px] pointer-events-none animate-headlight"></div>
+
+    <!-- ─── MAIN CONTENT CARD (Premium Glassmorphism) ─── -->
+    <div class="relative z-10 max-w-xl w-full text-center p-8 md:p-12 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] animate-fade-in">
+        
+        <!-- Animated 404 Header with Neon Glow -->
+        <h1 class="text-8xl md:text-9xl font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-indigo-200 to-blue-400 drop-shadow-[0_0_35px_rgba(34,211,238,0.3)] select-none">
+            404
+        </h1>
+
+        <!-- Center Glowing Icon -->
+        <div class="flex justify-center my-6">
+            <div class="p-4 bg-white/5 rounded-full border border-white/10 shadow-[0_0_20px_rgba(34,211,238,0.1)]">
+                <i class="fa-solid fa-compass text-3xl text-cyan-400 animate-spin-slow"></i>
+            </div>
+        </div>
+
+        <!-- Text Messages -->
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-3 text-slate-100">
+            Vazhi thavari vettinga pola!
+        </h2>
+        <p class="text-base text-slate-400 mb-8 max-w-md mx-auto leading-relaxed">
+            The page you are looking for doesn't exist or has been moved. Inga onnum illa macha, home page-ku safe-a return aayidalam!
+        </p>
+
+        <!-- ─── ACTION BUTTONS ─── -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <!-- Go Back Button -->
+            <button 
+                onclick="window.history.back()" 
+                class="flex items-center gap-2 px-6 py-3 w-full sm:w-auto justify-center rounded-xl font-medium text-sm border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-0.5 group cursor-pointer"
+            >
+                <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+                Go Back
+            </button>
+
+            <!-- Home Button (Premium Gradient) -->
+            <a 
+                href="/" 
+                class="flex items-center gap-2 px-6 py-3 w-full sm:w-auto justify-center rounded-xl font-medium text-sm text-black bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 shadow-[0_4px_20px_rgba(34,211,238,0.3)] hover:shadow-[0_4px_25px_rgba(34,211,238,0.5)] transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
+            >
+                <i class="fa-solid fa-house text-xs"></i>
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Sub text/Footer Branding -->
+    <p class="absolute bottom-6 text-xs text-slate-600 tracking-widest uppercase pointer-events-none select-none">
+        Lost in the dark? We got you.
+    </p>
+
+</body>
+</html>
