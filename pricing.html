@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing | Headlight Restoration & Lens Polishing</title>
+  <meta name="description" content="Transparent pricing for headlight restoration and lens polishing services. Choose from Basic, Standard, or Premium packages.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/footer.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#f59e0b',
+            'primary-dark': '#d97706',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 dark:bg-slate-900 text-gray-900 dark:text-gray-100">
+
+  <!-- ===== HERO ===== -->
+  <section class="relative py-32 lg:py-40 overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('img/price1.jpg');"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/60"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-amber-400 font-semibold text-sm uppercase tracking-widest">Pricing</span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-3 mb-4">Transparent <span class="gradient-text">Pricing</span></h1>
+      <p class="text-gray-300 text-lg max-w-2xl mx-auto">Choose the perfect package for your vehicle. No hidden fees, no surprises.</p>
+    </div>
+  </section>
+
+  <!-- ===== MONTHLY / YEARLY TOGGLE ===== -->
+  <section class="py-8 mt-8 relative z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-4 bg-white dark:bg-slate-800 rounded-full p-2 shadow-lg border border-gray-100 dark:border-gray-700">
+        <span class="toggle-label text-amber-500 font-medium text-sm px-4">Monthly</span>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="pricingToggle" class="sr-only peer">
+          <div class="w-14 h-7 bg-gray-200 dark:bg-gray-600 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-amber-500"></div>
+        </label>
+        <span class="toggle-label text-gray-500 font-medium text-sm px-4">Yearly <span class="text-amber-500 text-xs">Save 20%</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING CARDS ===== -->
+  <section class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <!-- Basic -->
+        <div class="pricing-card bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg border border-gray-100 dark:border-gray-700 reveal">
+          <h3 class="text-xl font-bold mb-1">Basic</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Single Headlight</p>
+          <div class="mb-6">
+            <span class="monthly-price text-4xl font-bold text-amber-500">$39</span>
+            <span class="yearly-price text-4xl font-bold text-amber-500 hidden">$31</span>
+            <span class="text-gray-400 text-sm">/once</span>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Single headlight restoration</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Basic cleaning & polishing</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Standard UV coating</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-red-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+              <span class="text-gray-400">Scratch removal</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-red-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+              <span class="text-gray-400">Warranty</span>
+            </li>
+          </ul>
+          <a href="contact.html" class="btn-outline w-full justify-center text-sm">Choose Basic</a>
+        </div>
+
+        <!-- Standard (Most Popular) -->
+        <div class="pricing-card popular bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-xl border-2 border-amber-500 reveal lg:-mt-4">
+          <div class="popular-badge">Most Popular</div>
+          <h3 class="text-xl font-bold mb-1">Standard</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Both Headlights</p>
+          <div class="mb-6">
+            <span class="monthly-price text-4xl font-bold text-amber-500">$69</span>
+            <span class="yearly-price text-4xl font-bold text-amber-500 hidden">$55</span>
+            <span class="text-gray-400 text-sm">/once</span>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Both headlights restoration</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Deep cleaning & polishing</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Premium UV protection</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Scratch removal included</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>1-year satisfaction warranty</span>
+            </li>
+          </ul>
+          <a href="contact.html" class="btn-primary w-full justify-center text-sm">Choose Standard</a>
+        </div>
+
+        <!-- Premium -->
+        <div class="pricing-card bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg border border-gray-100 dark:border-gray-700 reveal">
+          <h3 class="text-xl font-bold mb-1">Premium</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Full Package</p>
+          <div class="mb-6">
+            <span class="monthly-price text-4xl font-bold text-amber-500">$99</span>
+            <span class="yearly-price text-4xl font-bold text-amber-500 hidden">$79</span>
+            <span class="text-gray-400 text-sm">/once</span>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Full headlight restoration</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Professional lens polishing</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Premium UV coating + sealant</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Complete scratch removal</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>2-year satisfaction warranty</span>
+            </li>
+          </ul>
+          <a href="contact.html" class="btn-outline w-full justify-center text-sm">Choose Premium</a>
+        </div>
+
+        <!-- Ultimate -->
+        <div class="pricing-card bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg border border-gray-100 dark:border-gray-700 reveal">
+          <h3 class="text-xl font-bold mb-1">Ultimate</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">Complete Care</p>
+          <div class="mb-6">
+            <span class="monthly-price text-4xl font-bold text-amber-500">$149</span>
+            <span class="yearly-price text-4xl font-bold text-amber-500 hidden">$119</span>
+            <span class="text-gray-400 text-sm">/once</span>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Full restoration + polishing</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Premium UV coating + sealant</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Deep scratch & haze removal</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Anti-fog treatment</span>
+            </li>
+            <li class="flex items-start gap-3 text-sm">
+              <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>5-year satisfaction warranty</span>
+            </li>
+          </ul>
+          <a href="contact.html" class="btn-outline w-full justify-center text-sm">Choose Ultimate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURE COMPARISON ===== -->
+  <section class="py-20 lg:py-28 bg-white dark:bg-slate-800/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold mt-3 mb-4">
+          Compare <span class="gradient-text">Packages</span>
+        </h2>
+        <p class="text-gray-600 dark:text-gray-400">Detailed feature comparison to help you choose the right package.</p>
+      </div>
+
+      <div class="overflow-x-auto reveal">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-gray-200 dark:border-gray-700">
+              <th class="text-left py-4 px-4 font-semibold">Features</th>
+              <th class="text-center py-4 px-4 font-semibold text-gray-500">Basic</th>
+              <th class="text-center py-4 px-4 font-semibold text-amber-500">Standard</th>
+              <th class="text-center py-4 px-4 font-semibold text-gray-500">Premium</th>
+              <th class="text-center py-4 px-4 font-semibold text-gray-500">Ultimate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-gray-100 dark:border-gray-800">
+              <td class="py-3 px-4">Headlight Restoration</td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+            </tr>
+            <tr class="border-b border-gray-100 dark:border-gray-800">
+              <td class="py-3 px-4">Lens Polishing</td>
+              <td class="text-center py-3 px-4"><span class="text-red-400 font-bold">✗</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+            </tr>
+            <tr class="border-b border-gray-100 dark:border-gray-800">
+              <td class="py-3 px-4">UV Protection Coating</td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+            </tr>
+            <tr class="border-b border-gray-100 dark:border-gray-800">
+              <td class="py-3 px-4">Scratch Removal</td>
+              <td class="text-center py-3 px-4"><span class="text-red-400 font-bold">✗</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+            </tr>
+            <tr class="border-b border-gray-100 dark:border-gray-800">
+              <td class="py-3 px-4">Anti-Fog Treatment</td>
+              <td class="text-center py-3 px-4"><span class="text-red-400 font-bold">✗</span></td>
+              <td class="text-center py-3 px-4"><span class="text-red-400 font-bold">✗</span></td>
+              <td class="text-center py-3 px-4"><span class="text-red-400 font-bold">✗</span></td>
+              <td class="text-center py-3 px-4"><span class="text-green-500 font-bold">✓</span></td>
+            </tr>
+            <tr class="border-b border-gray-100 dark:border-gray-800">
+              <td class="py-3 px-4">Warranty</td>
+              <td class="text-center py-3 px-4"><span class="text-red-400 font-bold">✗</span></td>
+              <td class="text-center py-3 px-4">1 Year</td>
+              <td class="text-center py-3 px-4">2 Years</td>
+              <td class="text-center py-3 px-4">5 Years</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="py-16 bg-gradient-to-r from-amber-500 to-amber-600 text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-white mb-4">Still Have Questions?</h2>
+      <p class="text-white/80 mb-8">We're happy to help you find the perfect package for your vehicle.</p>
+      <a href="contact.html" class="inline-flex items-center gap-2 bg-white text-amber-600 font-semibold px-8 py-4 rounded-full hover:bg-gray-100 transition-all hover:shadow-xl">
+        Contact Us
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

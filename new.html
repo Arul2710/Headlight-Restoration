@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Login | Headlight Restoration Pro</title>
+  <meta name="description" content="Secure access to your Headlight Restoration dashboard. Manage quotes, track orders, and access professional lens polishing resources.">
+  <!-- Tailwind + Font Awesome for crisp icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Custom glassmorphism enhancements & smooth transitions */
+    body {
+      transition: background-color 0.3s ease, color 0.2s ease;
+    }
+    .glass-panel {
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+    .dark .glass-panel {
+      background: rgba(15, 25, 35, 0.7);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .input-glass {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.2s ease;
+    }
+    .input-glass:focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+      background: rgba(255, 255, 255, 0.15);
+    }
+    .dark .input-glass {
+      background: rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    .btn-primary {
+      background: linear-gradient(105deg, #f59e0b 0%, #d97706 100%);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -5px rgba(245, 158, 11, 0.4);
+    }
+    .social-icon {
+      transition: all 0.2s ease;
+    }
+    .social-icon:hover {
+      transform: scale(1.03);
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(245, 158, 11, 0.6);
+    }
+    /* Remove default spinner on number inputs if any */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    /* Responsive padding & scaling for edge dimensions: 1024x1366, 820x1180, 1024x768 */
+    @media (min-width: 1024px) and (min-height: 768px) {
+      .glass-panel {
+        padding: 1.75rem 2rem !important;
+      }
+      .main-card-max {
+        max-width: 28rem !important;
+      }
+    }
+    /* Additional refinement for very tall screens */
+    @media (min-height: 1000px) {
+      .min-h-screen {
+        min-height: 100vh;
+      }
+      .my-auto {
+        margin-top: auto;
+        margin-bottom: auto;
+      }
+    }
+    /* Center lock for all dimensions */
+    .flex-center-safe {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#f59e0b',
+            'primary-dark': '#d97706',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 dark:bg-slate-900 text-gray-900 dark:text-gray-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Controls Panel (Theme + Direction/Side Shift) - Fully Responsive Target Padding -->
+  <div class="fixed top-2 right-2 xs:top-4 xs:right-4 z-50 flex items-center gap-1.5 xs:gap-3 bg-black/40 dark:bg-white/10 backdrop-blur-md p-1 xs:p-1.5 px-2 xs:px-2.5 rounded-xl xs:rounded-2xl border border-white/10 shadow-lg text-white max-w-[calc(100%-16px)]">
+    <!-- Direction Layout Toggles -->
+    <div class="flex items-center gap-1 border-r border-white/20 pr-1.5 xs:pr-2">
+      <button id="ltrBtn" type="button" aria-label="Left Align Content" class="p-1 xs:p-1.5 px-2 xs:px-2.5 rounded-lg text-[10px] xs:text-xs font-bold transition-all duration-200 bg-amber-500 text-white shadow-sm">
+        <i class="fas fa-align-left mr-0.5 xs:mr-1"></i> L
+      </button>
+      <button id="rtlBtn" type="button" aria-label="Right Align Content" class="p-1 xs:p-1.5 px-2 xs:px-2.5 rounded-lg text-[10px] xs:text-xs font-bold transition-all duration-200 text-gray-300 hover:text-amber-400">
+        <i class="fas fa-align-right mr-0.5 xs:mr-1"></i> R
+      </button>
+    </div>
+    <!-- Dark / Light Mode Toggles -->
+    <div class="flex items-center gap-1">
+      <button id="lightModeBtn" type="button" aria-label="Light Mode" class="p-1 text-xs xs:text-sm">
+        <i class="fas fa-sun"></i>
+      </button>
+      <button id="darkModeBtn" type="button" aria-label="Dark Mode" class="p-1 text-xs xs:text-sm">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main section with dynamic alignment & dimension safe scaling (1024*1366, 820*1180, 1024*768) -->
+  <section id="mainSection" class="min-h-screen w-full flex items-center justify-center relative overflow-hidden pt-16 pb-8 px-3 xs:px-4 sm:px-6 transition-all duration-300">
+    <!-- Enhanced background with overlay gradient - premium automotive image -->
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105" 
+         style="background-image: url('img/home7.jpg');">
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-br from-black/70 via-black/50 to-black/40 dark:from-black/80 dark:via-black/60 dark:to-black/50"></div>
+    
+    <!-- Animated glow orbs for premium feel -->
+    <div class="absolute -top-24 -right-24 w-48 h-48 xs:w-72 xs:h-72 bg-amber-500/20 rounded-full blur-3xl animate-pulse"></div>
+    <div class="absolute -bottom-32 -left-32 w-64 h-64 xs:w-96 xs:h-96 bg-amber-600/10 rounded-full blur-3xl"></div>
+
+    <!-- Main Card Container - perfect scaling for 1024x1366, 820x1180, 1024x768 -->
+    <div class="relative z-20 w-full max-w-sm md:max-w-md mx-auto animate-fade-in my-auto main-card-max">
+      <div class="glass-panel rounded-2xl xs:rounded-3xl p-5 xs:p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
+        
+        <!-- Brand Logo -->
+        <div class="text-center mb-4 xs:mb-5">
+          <a href="index.html" class="inline-flex items-center gap-2 mb-1">
+            <div class="w-10 h-10 xs:w-12 xs:h-12 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg">
+              <svg class="w-5 h-5 xs:w-7 xs:h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+            </div>
+          </a>
+          <h1 class="text-lg xs:text-xl font-bold text-white leading-tight">Headlight</h1>
+          <p class="text-[9px] xs:text-[11px] font-medium text-amber-400 -mt-0.5 tracking-[0.2em] uppercase">Restoration</p>
+        </div>
+
+        <!-- Welcome greeting -->
+        <div class="text-center mb-4 xs:mb-5">
+          <h2 class="text-xl xs:text-2xl sm:text-3xl font-bold text-white">Welcome back</h2>
+          <p class="text-gray-200 text-xs xs:text-sm mt-0.5 opacity-90">Sign in to access dashboard</p>
+        </div>
+
+        <!-- Login Form Component -->
+        <form id="loginForm" action="#" method="POST" class="space-y-3.5 xs:space-y-5">
+          <div>
+            <label class="block text-xs xs:text-sm font-semibold text-gray-100 mb-1 tracking-wide">
+              <i class="far fa-envelope mr-1 text-amber-300 text-[10px] xs:text-xs"></i> Email address
+            </label>
+            <div class="relative">
+              <i class="fas fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs xs:text-sm"></i>
+              <input type="email" id="loginEmail" name="email" required 
+                     placeholder="professional@headlightpro.com"
+                     class="w-full pl-9 xs:pl-10 pr-4 py-2.5 xs:py-3 text-xs xs:text-sm rounded-xl input-glass text-white placeholder-gray-400 focus:outline-none transition-all">
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-xs xs:text-sm font-semibold text-gray-100 mb-1 tracking-wide">
+              <i class="fas fa-lock mr-1 text-amber-300 text-[10px] xs:text-xs"></i> Password
+            </label>
+            <div class="relative">
+              <i class="fas fa-key absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs xs:text-sm"></i>
+              <input type="password" id="loginPassword" name="password" required 
+                     placeholder="••••••••"
+                     class="w-full pl-9 xs:pl-10 pr-9 xs:pr-10 py-2.5 xs:py-3 text-xs xs:text-sm rounded-xl input-glass text-white placeholder-gray-400 focus:outline-none">
+              <button type="button" id="togglePasswordVisibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-amber-300 transition p-1">
+                <i class="far fa-eye-slash text-xs xs:text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Options row: remember & forgot password -->
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <label class="flex items-center gap-1.5 cursor-pointer group select-none">
+              <input type="checkbox" id="rememberCheckbox" class="w-3.5 h-3.5 rounded border-gray-400 text-amber-500 focus:ring-amber-500 focus:ring-offset-0 bg-white/20">
+              <span class="text-xs text-gray-200 group-hover:text-amber-200 transition">Remember me</span>
+            </label>
+            <a href="#" id="forgotPasswordLink" class="text-xs text-amber-300 hover:text-amber-200 transition underline decoration-transparent hover:decoration-amber-300/50">Forgot?</a>
+          </div>
+
+          <!-- Login submit button -->
+          <button type="submit" class="btn-primary w-full flex items-center justify-center gap-2 py-2.5 xs:py-3.5 rounded-xl font-bold text-xs xs:text-sm text-white shadow-lg transition-all duration-200 mt-2">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Login to Account</span>
+            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+          </button>
+        </form>
+
+        <!-- Demo hint -->
+        <div class="mt-3 text-center text-[10px] xs:text-[11px] text-gray-300/70 backdrop-blur-sm">
+          <i class="fas fa-info-circle mr-1 text-amber-400/60"></i> Client-side simulation mode
+        </div>
+
+        <!-- Divider with elegant style -->
+        <div class="relative my-4 xs:my-6">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-white/20"></div>
+          </div>
+          <div class="relative flex justify-center text-[10px] xs:text-xs">
+            <span class="px-3 bg-transparent text-gray-200 font-medium tracking-wide">Secure access via</span>
+          </div>
+        </div>
+
+        <!-- Social Login Buttons - Flex Grid Wrap friendly -->
+        <div class="grid grid-cols-3 gap-2 xs:gap-3">
+          <button class="social-icon flex items-center justify-center py-2 xs:py-3 rounded-xl bg-white/10 border border-white/20 text-white hover:bg-amber-500/20 transition-all duration-200 group">
+            <i class="fab fa-google text-base xs:text-lg group-hover:scale-105 transition"></i>
+            <span class="sr-only">Google</span>
+          </button>
+          <button class="social-icon flex items-center justify-center py-2 xs:py-3 rounded-xl bg-white/10 border border-white/20 text-white hover:bg-amber-500/20 transition-all duration-200 group">
+            <i class="fab fa-github text-base xs:text-lg group-hover:scale-105 transition"></i>
+            <span class="sr-only">GitHub</span>
+          </button>
+          <button class="social-icon flex items-center justify-center py-2 xs:py-3 rounded-xl bg-white/10 border border-white/20 text-white hover:bg-amber-500/20 transition-all duration-200 group">
+            <i class="fab fa-linkedin-in text-base xs:text-lg group-hover:scale-105 transition"></i>
+            <span class="sr-only">LinkedIn</span>
+          </button>
+        </div>
+
+        <!-- Sign up CTA -->
+        <p class="text-center text-xs text-gray-200 mt-5 xs:mt-6">
+          New here?
+          <a href="#" id="signupRedirect" class="text-amber-300 font-bold hover:text-amber-200 transition ml-1 underline decoration-amber-400/30">Create account <i class="fas fa-chevron-right text-[9px]"></i></a>
+        </p>
+        
+        <!-- Terms & subtle footer -->
+        <div class="text-center mt-4 text-[10px] text-gray-400/80">
+          <span>Protected by 256-bit encryption</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast notification -->
+  <div id="toastMsg" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-gray-900/90 dark:bg-black/80 backdrop-blur-md text-white px-4 py-2 rounded-full shadow-2xl flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none text-xs xs:text-sm font-medium border border-amber-500/40 whitespace-nowrap">
+    <i id="toastIcon" class="fas fa-check-circle text-amber-400"></i>
+    <span id="toastText">Action completed</span>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- DIRECTION / ALIGNMENT SWITCHER (LEFT / RIGHT) ----------
+      const ltrBtn = document.getElementById('ltrBtn');
+      const rtlBtn = document.getElementById('rtlBtn');
+      const mainSection = document.getElementById('mainSection');
+      const htmlDoc = document.documentElement;
+
+      function updateDirectionButtons(isRtl) {
+        if(isRtl) {
+          rtlBtn.className = "p-1 xs:p-1.5 px-2 xs:px-2.5 rounded-lg text-[10px] xs:text-xs font-bold transition-all duration-200 bg-amber-500 text-white shadow-sm";
+          ltrBtn.className = "p-1 xs:p-1.5 px-2 xs:px-2.5 rounded-lg text-[10px] xs:text-xs font-bold transition-all duration-200 text-gray-300 hover:text-amber-400";
+          // right alignment: push content to right side with appropriate spacing for all dimensions
+          mainSection.classList.remove('justify-center');
+          mainSection.classList.add('justify-end');
+          // optional extra spacing for larger screens to avoid sticking to edge
+          if (window.innerWidth >= 1024) {
+            mainSection.classList.add('lg:pr-16');
+          } else {
+            mainSection.classList.remove('lg:pr-16');
+          }
+          htmlDoc.setAttribute('dir', 'rtl');
+        } else {
+          ltrBtn.className = "p-1 xs:p-1.5 px-2 xs:px-2.5 rounded-lg text-[10px] xs:text-xs font-bold transition-all duration-200 bg-amber-500 text-white shadow-sm";
+          rtlBtn.className = "p-1 xs:p-1.5 px-2 xs:px-2.5 rounded-lg text-[10px] xs:text-xs font-bold transition-all duration-200 text-gray-300 hover:text-amber-400";
+          mainSection.classList.remove('justify-end', 'lg:pr-16');
+          mainSection.classList.add('justify-center');
+          htmlDoc.setAttribute('dir', 'ltr');
+        }
+      }
+
+      ltrBtn.addEventListener('click', () => {
+        updateDirectionButtons(false);
+        showToast('Layout aligned to Left (LTR)', 'info');
+      });
+
+      rtlBtn.addEventListener('click', () => {
+        updateDirectionButtons(true);
+        showToast('Layout aligned to Right (RTL)', 'info');
+      });
+
+      // ---------- DARK MODE FUNCTIONALITY ----------
+      const htmlElement = document.documentElement;
+      const lightBtn = document.getElementById('lightModeBtn');
+      const darkBtn = document.getElementById('darkModeBtn');
+
+      const storedDark = localStorage.getItem('darkMode');
+      if (storedDark === 'true') {
+        htmlElement.classList.add('dark');
+      } else if (storedDark === 'false') {
+        htmlElement.classList.remove('dark');
+      } else {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          htmlElement.classList.add('dark');
+          localStorage.setItem('darkMode', 'true');
+        } else {
+          htmlElement.classList.remove('dark');
+          localStorage.setItem('darkMode', 'false');
+        }
+      }
+
+      function updateThemeButtons() {
+        const isDark = htmlElement.classList.contains('dark');
+        if (lightBtn && darkBtn) {
+          lightBtn.className = `p-1 xs:p-1.5 px-2 xs:px-2.5 rounded-lg text-[10px] xs:text-xs font-bold transition-all duration-300 ${!isDark ? 'bg-amber-500 text-white shadow-md' : 'text-gray-300 hover:text-amber-400'}`;
+          darkBtn.className = `p-1 xs:p-1.5 px-2 xs:px-2.5 rounded-lg text-[10px] xs:text-xs font-bold transition-all duration-300 ${isDark ? 'bg-amber-500 text-white shadow-md' : 'text-gray-300 hover:text-amber-400'}`;
+        }
+      }
+
+      if (lightBtn) lightBtn.addEventListener('click', () => {
+        htmlElement.classList.remove('dark');
+        localStorage.setItem('darkMode', 'false');
+        updateThemeButtons();
+        showToast('Light mode activated', 'info');
+      });
+      
+      if (darkBtn) darkBtn.addEventListener('click', () => {
+        htmlElement.classList.add('dark');
+        localStorage.setItem('darkMode', 'true');
+        updateThemeButtons();
+        showToast('Dark mode enabled', 'info');
+      });
+      
+      updateThemeButtons();
+
+      // Toast helper function
+      let toastTimeout = null;
+      function showToast(message, type = 'success') {
+        const toastDiv = document.getElementById('toastMsg');
+        const toastIcon = document.getElementById('toastIcon');
+        const toastText = document.getElementById('toastText');
+        if (!toastDiv) return;
+        if (toastTimeout) clearTimeout(toastTimeout);
+        
+        if (type === 'success') {
+          toastIcon.className = 'fas fa-check-circle text-amber-400';
+        } else if (type === 'error') {
+          toastIcon.className = 'fas fa-exclamation-triangle text-red-400';
+        } else {
+          toastIcon.className = 'fas fa-info-circle text-amber-300';
+        }
+        toastText.innerText = message;
+        toastDiv.classList.remove('opacity-0', 'pointer-events-none');
+        toastDiv.classList.add('opacity-100', 'pointer-events-auto');
+        
+        toastTimeout = setTimeout(() => {
+          toastDiv.classList.remove('opacity-100', 'pointer-events-auto');
+          toastDiv.classList.add('opacity-0', 'pointer-events-none');
+        }, 2800);
+      }
+      
+      // ---------- LOGIN FORM HANDLING ----------
+      const loginForm = document.getElementById('loginForm');
+      const emailInput = document.getElementById('loginEmail');
+      const passwordInput = document.getElementById('loginPassword');
+      const rememberCheck = document.getElementById('rememberCheckbox');
+      const togglePasswordBtn = document.getElementById('togglePasswordVisibility');
+      
+      if (togglePasswordBtn) {
+        togglePasswordBtn.addEventListener('click', () => {
+          const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+          passwordInput.setAttribute('type', type);
+          const icon = togglePasswordBtn.querySelector('i');
+          if (icon) {
+            icon.classList.toggle('fa-eye-slash');
+            icon.classList.toggle('fa-eye');
+          }
+        });
+      }
+      
+      function loadSavedCredentials() {
+        const savedEmail = localStorage.getItem('rememberedEmail');
+        const savedFlag = localStorage.getItem('rememberFlag');
+        if (savedFlag === 'true' && savedEmail) {
+          if (emailInput) emailInput.value = savedEmail;
+          if (rememberCheck) rememberCheck.checked = true;
+        } else {
+          if (rememberCheck) rememberCheck.checked = false;
+        }
+      }
+      loadSavedCredentials();
+      
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = emailInput?.value.trim();
+        const password = passwordInput?.value;
+        
+        if (!email || !password) {
+          showToast('Please enter email and password', 'error');
+          return;
+        }
+        
+        if (rememberCheck?.checked) {
+          localStorage.setItem('rememberedEmail', email);
+          localStorage.setItem('rememberFlag', 'true');
+        } else {
+          localStorage.removeItem('rememberedEmail');
+          localStorage.setItem('rememberFlag', 'false');
+        }
+        
+        showToast(`Welcome, ${email.split('@')[0]}! Authentication simulation`, 'success');
+        
+        const submitBtn = loginForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+        submitBtn.disabled = true;
+        
+        setTimeout(() => {
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          showToast('Login successful! Redirect to dashboard (demo).', 'success');
+          // optional auto-redirect simulation: console log
+        }, 1500);
+      });
+      
+      // Forgot password interactive demo
+      const forgotLink = document.getElementById('forgotPasswordLink');
+      if (forgotLink) {
+        forgotLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast('Password reset link sent to your registered email!', 'info');
+        });
+      }
+      
+      // Signup link
+      const signupRedirect = document.getElementById('signupRedirect');
+      if (signupRedirect) {
+        signupRedirect.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast('Account creation form will open soon (demo).', 'info');
+        });
+      }
+      
+      // Social login placeholder logic
+      const socialBtns = document.querySelectorAll('.social-icon');
+      socialBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast(`Social authentication will be integrated soon.`, 'info');
+        });
+      });
+      
+      // Additional dimension-safe behavior: adjust RTL spacing dynamically on resize
+      window.addEventListener('resize', function() {
+        const isRtlActive = htmlDoc.getAttribute('dir') === 'rtl';
+        if (isRtlActive && mainSection.classList.contains('justify-end')) {
+          if (window.innerWidth >= 1024) {
+            mainSection.classList.add('lg:pr-16');
+          } else {
+            mainSection.classList.remove('lg:pr-16');
+          }
+        } else {
+          mainSection.classList.remove('lg:pr-16');
+        }
+      });
+      
+      // manual fix: ensure that the floating control panel doesn't overflow on tight dimensions like 820*1180
+      const adjustControls = () => {
+        const controlDiv = document.querySelector('.fixed.top-2.right-2');
+        if (controlDiv && window.innerWidth < 400) {
+          controlDiv.classList.add('text-[10px]');
+        } else if (controlDiv) {
+          controlDiv.classList.remove('text-[10px]');
+        }
+      };
+      adjustControls();
+      window.addEventListener('resize', adjustControls);
+    })();
+  </script>
+</body>
+</html>
