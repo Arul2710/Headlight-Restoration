@@ -31,16 +31,10 @@
               </button>
               <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 py-2 z-50">
                 <a href="index.html" class="block px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-amber-50 dark:hover:bg-amber-900/20 hover:text-amber-500 transition-all duration-200 rounded-lg mx-2 ${currentPath === 'index.html' ? 'bg-amber-50 dark:bg-amber-900/30 shadow-sm text-amber-500' : ''}">
-                  <div class="flex items-center gap-3">
-                    <svg class="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-                    <span>Home 1</span>
-                  </div>
+                  Home 1
                 </a>
                 <a href="home2.html" class="block px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-amber-50 dark:hover:bg-amber-900/20 hover:text-amber-500 transition-all duration-200 rounded-lg mx-2 ${currentPath === 'home2.html' ? 'bg-amber-50 dark:bg-amber-900/30 shadow-sm text-amber-500' : ''}">
-                  <div class="flex items-center gap-3">
-                    <svg class="w-5 h-5 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-                    <span>Home 2</span>
-                  </div>
+                  Home 2
                 </a>
               </div>
             </div>
@@ -57,9 +51,7 @@
             <!-- Language/Direction Toggle (desktop) -->
             <button id="rtlToggle" style="display:none" title="Toggle Language Direction" aria-label="Toggle RTL/LTR" class="dir-toggle-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:border-amber-400 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-all duration-300 text-xs font-semibold tracking-wide shadow-sm hover:shadow-md">
               <!-- Globe icon -->
-              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
-              </svg>
+              
               <span id="rtlToggleLabel" class="leading-none">LTR</span>
               <!-- Animated swap arrows -->
               <svg class="w-3 h-3 flex-shrink-0 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -112,12 +104,10 @@
               </svg>
             </button>
             <div id="mobileHomeDropdown" class="hidden ps-4 space-y-1">
-              <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-600 dark:text-gray-400 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 rounded-lg transition-all ${currentPath === 'index.html' ? 'text-amber-500 bg-amber-50 dark:bg-amber-900/30 shadow-sm' : ''}">
-                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              <a href="index.html" class="block px-4 py-2.5 text-sm text-gray-600 dark:text-gray-400 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 rounded-lg transition-all ${currentPath === 'index.html' ? 'text-amber-500 bg-amber-50 dark:bg-amber-900/30 shadow-sm' : ''}">
                 Home 1
               </a>
-              <a href="home2.html" class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-600 dark:text-gray-400 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 rounded-lg transition-all ${currentPath === 'home2.html' ? 'text-amber-500 bg-amber-50 dark:bg-amber-900/30 shadow-sm' : ''}">
-                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              <a href="home2.html" class="block px-4 py-2.5 text-sm text-gray-600 dark:text-gray-400 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20 rounded-lg transition-all ${currentPath === 'home2.html' ? 'text-amber-500 bg-amber-50 dark:bg-amber-900/30 shadow-sm' : ''}">
                 Home 2
               </a>
             </div>
@@ -156,13 +146,10 @@
               <span class="hidden dark:inline">Light Mode</span>
             </button>
             <button id="mobileRtlToggle" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-900/20 hover:text-amber-500 transition-all mb-1">
-              <!-- Globe icon -->
               <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
               </svg>
               <span class="flex-1 text-start" id="mobileRtlToggleLabel">Switch to RTL</span>
-              <!-- State pill badge -->
-              <span id="mobileRtlBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400">LTR</span>
             </button>
             <a href="login.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-900/20 hover:text-amber-500 transition-all">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -262,7 +249,6 @@
     const rtlToggleLabel   = document.getElementById('rtlToggleLabel');
     const mobileRtlToggle  = document.getElementById('mobileRtlToggle');
     const mobileRtlLabel   = document.getElementById('mobileRtlToggleLabel');
-    const mobileRtlBadge   = document.getElementById('mobileRtlBadge');
 
     // Apply persisted RTL state on load
     const isRtlStored = localStorage.getItem('rtl') === 'true';
@@ -290,9 +276,8 @@
         rtlToggle.style.border = isRtl ? '1px solid #f59e0b' : '';
       }
 
-      // Mobile menu badge + label
+      // Mobile menu label
       if (mobileRtlLabel) mobileRtlLabel.textContent = isRtl ? 'Switch to LTR' : 'Switch to RTL';
-      if (mobileRtlBadge) mobileRtlBadge.textContent = isRtl ? 'RTL' : 'LTR';
     }
 
     function applyRTL(isRtl) {

@@ -425,6 +425,15 @@ body.dark {
   transform: scale(1.08);
 }
 
+/* ===== Before image visual enhancement ===== */
+.before-faded {
+  filter: sepia(0.3) saturate(0.6) brightness(0.8);
+}
+
+.after-bright {
+  filter: brightness(1.05) contrast(1.05);
+}
+
 /* ===== Before/After Slider ===== */
 .comparison-slider {
   position: relative;
@@ -863,6 +872,23 @@ body.rtl::-webkit-scrollbar {
   transform: rotate(45deg) translate(50%, 50%);
 }
 
+/* ===== Footer Responsive Fix ===== */
+@media (max-width: 1024px) {
+  footer .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  footer .text-slate-400 {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 640px) {
+  footer .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
   .pricing-card.popular {
@@ -883,5 +909,82 @@ body.rtl::-webkit-scrollbar {
   }
 }
 
+/* ===== Global Typography System ===== */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+}
 
+h1.text-7xl, h1.text-6xl, h1.text-5xl, h1.text-4xl,
+h2.text-5xl, h2.text-4xl, h2.text-3xl {
+  font-weight: 500 !important;
+}
 
+.font-bold, .font-extrabold, .font-semibold {
+  /* Override specific cases below */
+}
+
+h1.font-bold, h1.font-extrabold, h1.font-semibold,
+h2.font-bold, h2.font-extrabold, h2.font-semibold,
+h3.font-bold, h3.font-extrabold, h3.font-semibold {
+  font-weight: 500 !important;
+}
+
+p, .text-gray-600, .text-gray-400, .text-gray-300, .text-gray-500,
+.subheading, .description, .body-text {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+/* Keep button text appropriately weighted */
+.btn-primary, .btn-outline, button, .btn-nav, .popular-badge {
+  font-weight: 500;
+}
+
+/* Keep nav links at appropriate weight */
+.nav-link, .dropdown-menu a {
+  font-weight: 500;
+}
+
+/* Keep counter numbers visible */
+.counter, .text-4xl.font-bold.text-amber-500 {
+  font-weight: 500;
+}
+
+/* ===== Pricing Card Equal Height ===== */
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pricing-card a[class*="btn-"] {
+  margin-top: auto;
+  align-self: stretch;
+}
+
+@media (max-width: 1024px) {
+  .pricing-card.popular {
+    transform: scale(1);
+  }
+  .pricing-card.popular:hover {
+    transform: scale(1) translateY(-8px);
+  }
+}
+
+@media (max-width: 768px) {
+  .comparison-slider .img-wrapper {
+    padding-bottom: 75%;
+  }
+  .grid.md\:grid-cols-2.gap-8 .comparison-slider {
+    max-width: 100% !important;
+  }
+}
+
+/* ===== Contact text wrapping ===== */
+.footer-contact-text {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
