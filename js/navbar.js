@@ -54,9 +54,7 @@
               
               <span id="rtlToggleLabel" class="leading-none">LTR</span>
               <!-- Animated swap arrows -->
-              <svg class="w-3 h-3 flex-shrink-0 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7h12m0 0l-4-4m4 4l-4 4M4 17h12m0 0l-4-4m4 4l-4 4"/>
-              </svg>
+            
             </button>
 
             <!-- Dark Mode Toggle -->
